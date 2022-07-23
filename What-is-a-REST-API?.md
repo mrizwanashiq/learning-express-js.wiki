@@ -99,3 +99,60 @@ For example, if the ISBN is 9781593275846 the URL would look like, `http://local
     });
 
 ## Deleting Books
+When deleting entities, we typically delete them one by one to avoid big accidental data loss. To delete items, we use the HTTP `DELETE` method and specify a book using its ISBN number, just like how we retrieved it:
+
+    app.delete('/book/:isbn', (req, res) => {
+        // Reading id from the URL
+        const id = req.params.id;
+
+        // Remove item from the books array
+        books = books.filter(i => {
+            if (i.id !== id) {
+                return true;
+            }
+            return false;
+        });
+
+        res.send('Book is deleted');
+    });
+
+ We are using the `app.delete` method to accept `DELETE` requests. We have also used the array `filter` method to filter out the book with the relevant ISBN to remove it from the array.
+
+## Editing Books
+Very similar to deleting entities, updating them requires us to snatch a specific one, based on the ISBN and then send either a `PATCH` or `PUT` HTTP call with the new information.
+
+Let's go back to our book-api.js file:
+
+First I'll do `PUT`, where I'll replace book's data with new one
+    app.put('/book/:isbn', (req, res) => {
+        // Reading id from the URL
+        const id = req.params.id;
+        const book = req.body;
+
+        // Remove item from the books array
+        for (let i = 0; i < books.length; i++) {
+            let book = books[i]
+            if (book.id === id) {
+                books[i] = book;
+            }
+        }
+
+        res.send('Book is replace');
+    });
+
+Now `PATCH`, where I'll update book's data
+    app.patch('/book/:id', (req, res) => {
+        // Reading id from the URL
+        const id = req.params.id;
+        const book = req.body;
+
+        // Remove item from the books array
+        for (let i = 0; i < books.length; i++) {
+            let book = books[i]
+            if (book.id === id) {
+                books[i] = {...book[i], ...book};
+            }
+        }
+
+        res.send('Book is update');
+    });
