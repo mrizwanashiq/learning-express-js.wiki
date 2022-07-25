@@ -1,4 +1,4 @@
-# [0. Home](https://github.com/mrizwanashiq/learning-express-js/wiki/0.-Home)
+# [Home](https://github.com/mrizwanashiq/learning-express-js/wiki)
 # [1. Getting Started](https://github.com/mrizwanashiq/learning-express-js/wiki/1.-Getting-Started)
 # [2. Introduction to NodeJS](https://github.com/mrizwanashiq/learning-express-js/wiki/2.-Introduction-to-NodeJS)
 # [3. Prerequisites](https://github.com/mrizwanashiq/learning-express-js/wiki/3.-Prerequisites)
