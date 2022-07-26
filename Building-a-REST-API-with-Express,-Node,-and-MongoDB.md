@@ -62,7 +62,7 @@ We can install `mongoose` with this command
 
     npm install --save mongoose
 
-mongoose will automatically include the `MongoDB` NPM module as well. You won't be using it directly yourself. It'll be handled by Mongoose.
+`mongoose` will automatically include the `MongoDB` NPM module as well. You won't be using it directly yourself. It'll be handled by Mongoose.
 
 To work with Mongoose, we'll want to import it into our scripts:
 
@@ -70,16 +70,19 @@ To work with Mongoose, we'll want to import it into our scripts:
 
 And then connect to the database with:
 
-    mongoose.connect('mongodb://localhost:27017/my-first-db', {useNewUrlParser: true, useUnifiedTopology: true});
+    mongooose.connect('mongodb://localhost/test', {
+        useNewUrlParser: true,
+        useUnifiedTopology: true
+    });
 
-Since the database doesn't yet exist, one will be created. We'll be using the latest tool to parse the connection string, by setting the useNewUrlParser to true and we'll also use the latest MongoDB driver with useUnifiedTopology as true.
+Since the database doesn't yet exist, one will be created. We'll be using the latest tool to parse the `connection string`, by setting the `useNewUrlParser` to `true` and we'll also use the latest MongoDB driver with `useUnifiedTopology` as `true`.
 
-mongoose.connect() assumes the MongoDB server is running locally on the default port and without credentials. So you have to install MongoDB locally.
+`mongoose.connect()` assumes the MongoDB server is running locally on the default port and without credentials. So you have to install MongoDB locally.
 
 ## Person Schema and Model
 After the previous necessary explanations, we can now focus on writing our person schema and compiling a model from it.
 
-A schema in Mongoose maps to a MongoDB collection and defines the format for all documents on that collection. All properties inside the schema must have an assigned `SchemaType`. For example, the name of our `Person` can be defined this way:
+A `schema` in `Mongoose` maps to a MongoDB collection and defines the format for all documents in that collection. All properties inside the schema must have an assigned `SchemaType`. For example, the name of our `Person` can be defined this way:
 
     const PersonSchema = new mongoose.Schema({
         name:  { type: String},
@@ -91,7 +94,7 @@ Or even simpler, like this:
         name:  String,
     });
 
-String is one of several SchemaTypes defined by Mongoose. You can find the rest in the [Mongoose documentation](https://mongoosejs.com/docs/schematypes.html#what-is-a-schematype).
+`String` is one of several `SchemaTypes` defined by `Mongoose`. You can find the rest in the [mongoose documentation](https://mongoosejs.com/docs/schematypes.html#what-is-a-schematype).
 
 ## Reference to Other Schemas
 We can expect that all middle-sized applications will have more than one schema, and possibly those schemas will be linked in some way.
@@ -104,16 +107,16 @@ In our example, to represent a family tree we need to add two attributes to our 
         father: { type: mongoose.Schema.Types.ObjectId, ref: 'Person' },
     });
 
-A person can have a mother and a father. The way to represent this in Mongoose is by saving the ID of the referenced document, mongoose.Schema.Types.ObjectId, not the object itself.
+A person can have a mother and a father. The way to represent this in `mongoose` is by saving the ID of the referenced document, `mongoose.Schema.Types.ObjectId`, not the object itself.
 
-The ref property must be the name of the model we are referencing. We will see more about models later, but for now is enough to know a schema relates to one model only, and 'Person' is the model of the PersonSchema.
+The `ref` property must be the name of the model we are referencing. We will see more about models later, but for now, is enough to know a schema relates to one model only, and 'Person' is the model of the `PersonSchema`.
 
 Our case is a bit special because both mother and father will also contain persons, but the way to define these relations is the same in all cases.
 
 
 ## Built-In Validation
 
-All SchemaTypes come with default built-in validation. We can define limits and other requirements depending on the selected SchemaType. To see some examples, let's add a surname, yearBorn, and notes to our Person:
+All SchemaTypes come with default built-in validation. We can define `limits` and other requirements depending on the selected `SchemaType`. To see some examples, let's add a `surname`, `yearBorn`, and `notes` to our `Person`:
 
     const PersonSchema = new mongoose.Schema({
         name: { type: String, index: true, required: true },
@@ -122,13 +125,13 @@ All SchemaTypes come with default built-in validation. We can define limits and 
         notes: { type: String, minlength: 5 },
     });
 
-All built-in SchemaTypes can be required. In our case we want all persons to at least have a name. The Number type allows to set min and max values, that can even be calculated.
+All built-in `SchemaTypes` can be required. In our case we want all persons to at least have a `name`. The `Number` type allows setting `min` and `max` values, which can even be calculated.
 
-The index property will make Mongoose create an index in the database. This facilitates the efficient execution of queries. Above, we defined the person's name and surname to be indexed. We will always search for persons by their names.
+The `index` property will make `mongoose` create an index in the database. This facilitates the efficient execution of queries. Above, we defined the person's name and surname to be indexed. We will always search for persons by their names.
 
 ## Custom Validation
 
-Built-in `SchemaTypes` allow for customization. This is specially useful when we have a property that can hold only certain values. Let's add the `photosURLs` property to our `Person`, an array of URLs their photos:
+Built-in `SchemaTypes` allow for customization. This is especially useful when we have a property that can hold only certain values. Let's add the `photosURLs` property to our `Person`, an array of URLs their photos:
 
     const PersonSchema = new mongoose.Schema({
         // ...
@@ -176,7 +179,7 @@ We can create a person by simply doing:
 
     let alice = new Person({name: 'Alice'});
 
-The name is the only required property. Let's create another person but using the virtual property this time:
+The name is the only `required` property. Let's create another person but using the virtual property this time:
 
     let bob = new Person({fullName: 'Bob Brown'});
 
@@ -191,18 +194,16 @@ Now that we have our first two persons, we can create a new one with all propert
       father: bob._id,
     });
 
-All values for this last person are set to valid ones, as validation would fire an error as soon as this line is executed. For example, if we had set the first photo URL to something other than a link, we would get the error:
+All values for this last person are set to valid ones, as `validation` would fire an error as soon as this line is executed. For example, if we had set the first photo URL to something other than a link, we would get the error:
 
     ValidationError: Person validation failed: photosURLs.0: wrong_url is not a valid URL
 
-As explained before, parents were completed with the IDs of the first two persons, instead of the objects.
-
-We have created three persons, but they are not stored to the database yet. Let's do that next:
+As explained before, parents were completed with the IDs of the first two persons, instead of the objects. We have created three persons, but they are not stored in the database yet. Let's do that next:
 
     alice.save();
     bob.save();
 
-Operations that involve the database are asynchronous. If we want to wait for completion we can use async/await:
+Operations that involve the database are asynchronous. If we want to wait for completion we can use `async/await` (if you don't know about async/await, please learn it):
 
     await charles.save();
 
@@ -210,17 +211,17 @@ Now that all persons are saved to the database, we can retrieve them back with t
 
 ### Retrieve One or More Persons
 
-All find methods in Mongoose require an argument to filter the search. Let's get back the last person we created:
+All find methods in Mongoose require an argument to filter the search. Let's get back to the last person we created:
 
     let dbCharles = await Person.findOne({name: 'Charles', surname: 'Brown'}).exec();
 
-`findOne()` returns a query, so in order to get a result we need to execute it with exec() and then wait for the result with await.
+`findOne()` returns a query, so in order to get a result, we need to execute it with exec() and then wait for the result with await.
 
 Because we attached a hook to the `findOne()` method to populate the person's parents, we could now access them directly:
 
     console.log(dbCharles.mother.fullName);
 
-In our case we know the query will return only one result, but even if more than one person matches the filter, only the first result will be returned.
+In our case, we know the query will return only one result, but even if more than one person matches the filter, only the first result will be returned.
 
 We can get more than one result if we use the `find()` method:
 
@@ -238,15 +239,44 @@ If we already have a person, either because we just created it or retrieved it, 
 
 Because both persons already exist on the database, Mongoose will send an update command only with the fields changed, not the whole document.
 
+There are many other ways to do updation, like `model.updateOne()`, `model.updateMany():
+
+    alice.surname = 'Adams';
+    charles.photosURLs.push('https://bit.ly/2QJCnMV');
+    await person.updateOne(
+        { _id: alice._id },
+        { $set: alice },
+        { runValidators: true }
+    )
+
+    await person.updateOne(
+        { _id: charles._id },
+        { $set: charles },
+        { runValidators: true }
+    )
+
 ### Delete Persons
-Like retrieval, deletion can be done for one or many persons. Let's do that next:
+Like retrieval, deletion can be done for one or many persons. Models have static `deleteOne()`, `deleteMany()`, `findOneAndDelete()`, `findByIdAndDelete()` functions for removing all documents matching the filter. Let's do:
+
+* `deleteOne()` method to delete only the first document that matches the condition you specify. Let’s demo an example of how to delete the first document that has `name` equal to Alice
 
     await Person.deleteOne({name: 'Alice'});
-    await Person.deleteMany({}).exec();
 
-After executing these two commands the collection will be empty.
+* If you plan on deleting multiple documents based on one or multiple conditions you’ll want to use the `deleteMany()` function. Let’s look at an example of how we’d use it to delete all the documents with the `name` Charles.
 
-# Lets Start
+    await Person.deleteMany({name: 'Charles'});
+
+    * NOTE: if you execute `deleleMany()` with no filter, then your collection will be empty.
+
+* `findOneAndDelete()` command is very similar to the above `deleteOne()` command with a few more options. 
+   
+    await Person.findOneAndDelete({name: 'Alice'});
+
+* `deleteById()`, it delete by id which is an extremely common use case. 
+
+    await Person.deleteById(charles._id);
+
+# Lets Start Coding
 
 First of all, I'll create a new project. So create a folder, I am creating one name express-with-mongodb. If you followed my last blogs, then you already know how to create projects and do basic code. I'll repeat that, and will add code that how to use MongoDB with that.
 
