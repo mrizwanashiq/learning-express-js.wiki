@@ -7,3 +7,5 @@
 # [6. What is a REST API? And why we use it?](https://github.com/mrizwanashiq/learning-express-js/wiki/6.-What-is-a-REST-API%3F-And-why-we-use-it%3F)
 # [7. CRUD (Create Read Update DELETE)](https://github.com/mrizwanashiq/learning-express-js/wiki/7.-CRUD-(Create-Read-Update-DELETE))
 # [8. Modular Routing](https://github.com/mrizwanashiq/learning-express-js/wiki/8.-Modular-Routing)
+# [9. Introduction to MongoDB and mongoose, and how to use it in Express](https://github.com/mrizwanashiq/learning-express-js/wiki/9.-Introduction-to-MongoDB-and-mongoose,-and-how-to-use-it-in-Express)
+# [10. Building a REST API with Express, Node, and MongoDB](https://github.com/mrizwanashiq/learning-express-js/wiki/10.-Building-a-REST-API-with-Express,-Node,-and-MongoDB)
