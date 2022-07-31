@@ -71,5 +71,5 @@ If the data is valid, I will go to the next middleware.
         next();
     }
 
-# Now Let's try it out
-I will do coding in the next section.
+# Code
+You can download the related code from [here](https://github.com/mrizwanashiq/learning-express-js/tree/example/validation-with-joi)
