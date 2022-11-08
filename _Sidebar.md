@@ -16,4 +16,4 @@
 
 # [13. Data Validation using Joi](https://github.com/mrizwanashiq/learning-express-js/wiki/13.-Data-Validation-Using-Joi)
 
-# [14. Data Validation using Joi](https://github.com/mrizwanashiq/learning-express-js/wiki/14.-File-Upload-Using-Multer)
+# [14. File Upload using Multer](https://github.com/mrizwanashiq/learning-express-js/wiki/14.-File-Upload-Using-Multer)
