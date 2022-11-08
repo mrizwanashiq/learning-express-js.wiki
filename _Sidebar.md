@@ -15,3 +15,5 @@
 # [12. JSON Web Token (JWT) and how to use it](https://github.com/mrizwanashiq/learning-express-js/wiki/12.-How-To-Use-JSON-Web-Tokens-(JWTs)-in-Express.js)
 
 # [13. Data Validation using Joi](https://github.com/mrizwanashiq/learning-express-js/wiki/13.-Data-Validation-Using-Joi)
+
+# [14. Data Validation using Joi](https://github.com/mrizwanashiq/learning-express-js/wiki/14.-File-Upload-Using-Multer)
