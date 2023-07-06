@@ -8,7 +8,7 @@
 # [7. CRUD (Create Read Update DELETE)](https://github.com/mrizwanashiq/learning-express-js/wiki/7.-CRUD-(Create-Read-Update-DELETE))
 # [8. Modular Routing](https://github.com/mrizwanashiq/learning-express-js/wiki/8.-Modular-Routing)
 # [9. MongoDB and mongoose, and how to use it in Express](https://github.com/mrizwanashiq/learning-express-js/wiki/9.-Introduction-to-MongoDB-and-mongoose,-and-how-to-use-it-in-Express)
-# [10. Code Example MongoDb in Express](https://github.com/mrizwanashiq/learning-express-js/wiki/10.-Building-a-REST-API-with-Express,-Node,-and-MongoDB)
+# [10. Code Example MongoDB in Express](https://github.com/mrizwanashiq/learning-express-js/wiki/10.-Building-a-REST-API-with-Express,-Node,-and-MongoDB)
 
 # [11. Git and GitHub](https://github.com/mrizwanashiq/learning-express-js/wiki/11.-What-is-Git-and-GitHub)
 
