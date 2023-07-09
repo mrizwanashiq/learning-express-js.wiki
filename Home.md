@@ -14,7 +14,7 @@ In this article, I answer the questions "What is Node?" and "What is Express?", 
 
 🙏 Thank you for your understanding, and apologize for any inconvenience caused. 🙇‍♂️
 
-📌 Feel free to reach out to me if you have any questions or need assistance with anything else. 🆘
+📌 Feel free to reach out to me at [mrizwanashiq@outlook.com](mailto:mrizwanashiq@outlook.com) if you have any questions or need assistance with anything else. 🆘
 
 👋 Best regards,
 
