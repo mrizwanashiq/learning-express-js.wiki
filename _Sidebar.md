@@ -16,3 +16,4 @@
 # [15. Layers Architecture](https://github.com/mrizwanashiq/learning-express-js/wiki/15.-Layers-Architecture)
 # [16. Cors Policy](https://github.com/mrizwanashiq/learning-express-js/wiki/16.-Cors-Policy)
 # [17. Filtering, Searching, and Sorting using Query Params](https://github.com/mrizwanashiq/learning-express-js/wiki/17.-Filtering,-Searching-and-Sorting-using-Query-Params)
+# [18. Pagination](https://github.com/mrizwanashiq/learning-express-js/wiki/18.-Pagination)
